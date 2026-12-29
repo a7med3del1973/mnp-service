@@ -21,7 +21,6 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-/** A request to move a phone number from the donor operator to the recipient operator. */
 @Entity
 @Table(name = "porting_request")
 @Getter

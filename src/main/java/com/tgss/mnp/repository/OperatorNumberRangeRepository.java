@@ -9,7 +9,6 @@ import org.springframework.data.repository.query.Param;
 
 public interface OperatorNumberRangeRepository extends JpaRepository<OperatorNumberRange, Long> {
 
-    /** The operator whose range contains the number, whoever holds the number today. */
     @Query("""
             select r.operator from OperatorNumberRange r
             where :phoneNumber between r.rangeStart and r.rangeEnd

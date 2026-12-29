@@ -15,7 +15,6 @@ public interface PortingRequestRepository extends JpaRepository<PortingRequest, 
 
     boolean existsByPhoneNumberAndStatus(String phoneNumber, PortingRequestStatus status);
 
-    /** The accepted request that decides who holds the number now. */
     @Query("""
             select r from PortingRequest r
             join fetch r.recipientOperator
@@ -27,10 +26,6 @@ public interface PortingRequestRepository extends JpaRepository<PortingRequest, 
             """)
     Optional<PortingRequest> findLatestAccepted(@Param("phoneNumber") String phoneNumber);
 
-    /**
-     * Requests the operator takes part in, plus every accepted one, newest first.
-     * Pass an unsorted {@link Pageable}: the order is fixed by the query.
-     */
     @Query(value = """
             select r from PortingRequest r
             join fetch r.recipientOperator
@@ -48,12 +43,6 @@ public interface PortingRequestRepository extends JpaRepository<PortingRequest, 
             """)
     Page<PortingRequest> findVisibleTo(@Param("operatorId") Long operatorId, Pageable pageable);
 
-    /**
-     * Cancels PENDING requests older than the cutoff and returns how many changed.
-     * A bulk update skips {@code @Version}, so the version is bumped here: otherwise a
-     * request loaded before this runs could still be accepted and overwrite CANCELED.
-     * Must run inside a transaction.
-     */
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("""
             update PortingRequest r

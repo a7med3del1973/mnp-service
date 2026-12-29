@@ -30,7 +30,6 @@ public class MobileOperator {
     @Column(name = "organization_key", nullable = false, unique = true, length = 50)
     private String organizationKey;
 
-    /** Filled by the column default. */
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private Instant createdAt;
 }

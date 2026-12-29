@@ -11,7 +11,6 @@ spring:
       ddl-auto: validate
     properties:
       hibernate.jdbc.time_zone: UTC
-      # The timestamp columns have no time zone; values are stored as UTC.
       hibernate.type.preferred_instant_jdbc_type: TIMESTAMP
   flyway:
     enabled: true
