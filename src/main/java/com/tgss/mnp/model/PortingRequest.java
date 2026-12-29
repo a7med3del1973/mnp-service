@@ -84,7 +84,7 @@ public class PortingRequest {
 
     private void resolve(PortingRequestStatus target, Instant now) {
         if (status != PortingRequestStatus.PENDING) {
-            throw new InvalidPortingRequestStateException(id, status, target);
+            throw new InvalidPortingRequestStateException(id, status);
         }
         status = target;
         resolvedAt = now;
