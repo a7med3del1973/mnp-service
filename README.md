@@ -18,7 +18,7 @@ This service manages porting requests between Vodafone, Etisalat and Orange. The
 
 The specification asks for MySQL. This implementation uses Oracle Database instead. The schema and the seed data (operators and number ranges) are Flyway scripts in [`src/main/resources/db/migration`](src/main/resources/db/migration): [`V1__create_schema.sql`](src/main/resources/db/migration/V1__create_schema.sql) and [`V2__insert_initial_data.sql`](src/main/resources/db/migration/V2__insert_initial_data.sql). They run automatically when the application starts, so no manual database setup is needed.
 
-## Run with Docker
+## Run with Docker (preferred)
 
 **Prerequisites:** Git, Docker with Docker Compose v2, and free ports 1521, 8080 and 4200.
 
