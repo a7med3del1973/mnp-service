@@ -1,0 +1,22 @@
+form {
+  max-width: 26rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input {
+  flex: 1;
+}
+
+.field-error {
+  color: #b91c1c;
+  margin: 0.4rem 0 0;
+}

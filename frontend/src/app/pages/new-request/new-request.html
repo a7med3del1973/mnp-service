@@ -1,0 +1,43 @@
+<h1>New porting request</h1>
+<p>The number will move to <strong>{{ operators.nameOf(operators.current()) }}</strong>.</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <label for="phoneNumber">Phone number</label>
+  <div class="row">
+    <input
+      id="phoneNumber"
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      placeholder="01XXXXXXXXX"
+      formControlName="phoneNumber"
+    />
+    <button type="submit" class="primary" [disabled]="form.invalid || sending()">
+      {{ sending() ? 'Sending…' : 'Submit' }}
+    </button>
+  </div>
+  @let phoneNumber = form.controls.phoneNumber;
+  @if (phoneNumber.invalid && (phoneNumber.touched || phoneNumber.dirty)) {
+    <p class="field-error">
+      @if (phoneNumber.hasError('required')) {
+        Phone number is required.
+      } @else {
+        Phone number must be 11 digits starting with 01.
+      }
+    </p>
+  }
+</form>
+
+@if (error(); as message) {
+  <p class="alert error" role="alert">{{ message }}</p>
+}
+
+@if (created(); as request) {
+  <div class="alert success" role="status">
+    <p>
+      Request #{{ request.id }} for {{ request.phoneNumber }} was created. It is waiting for
+      {{ operators.nameOf(request.donorOrganizationKey) }}.
+    </p>
+    <a routerLink="/requests">See all requests</a>
+  </div>
+}

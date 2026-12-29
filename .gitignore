@@ -49,3 +49,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Tests are kept local ###
+src/test/
