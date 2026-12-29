@@ -38,5 +38,15 @@ services:
       start_period: 60s
     restart: unless-stopped
 
+  web:
+    build: ./frontend
+    container_name: mnp-web
+    ports:
+      - "4200:80"
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   oracle-data:

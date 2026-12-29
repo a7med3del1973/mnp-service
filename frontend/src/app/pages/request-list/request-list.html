@@ -1,0 +1,75 @@
+<div class="title">
+  <h1>Porting requests</h1>
+  <button type="button" (click)="refresh()" [disabled]="requests.isLoading()">Refresh</button>
+</div>
+
+@if (actionError(); as message) {
+  <p class="alert error" role="alert">{{ message }}</p>
+}
+
+@if (requests.error()) {
+  <p class="alert error" role="alert">{{ problemDetail(requests.error()) }}</p>
+} @else if (requests.hasValue()) {
+  @let result = requests.value();
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Phone number</th>
+          <th>Recipient</th>
+          <th>Donor</th>
+          <th>Status</th>
+          <th>Requested at</th>
+          <th>Resolved at</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (request of result.content; track request.id) {
+          <tr>
+            <td>{{ request.phoneNumber }}</td>
+            <td>{{ operators.nameOf(request.recipientOrganizationKey) }}</td>
+            <td>{{ operators.nameOf(request.donorOrganizationKey) }}</td>
+            <td>
+              <span class="badge" [class]="request.status.toLowerCase()">{{ request.status }}</span>
+            </td>
+            <td>{{ request.requestedAt | date: 'medium' }}</td>
+            <td>{{ request.resolvedAt ? (request.resolvedAt | date: 'medium') : '—' }}</td>
+            <td class="actions">
+              @if (canDecide(request)) {
+                <button type="button" class="primary" [disabled]="busy()" (click)="decide(request, 'accept')">
+                  Accept
+                </button>
+                <button type="button" [disabled]="busy()" (click)="decide(request, 'reject')">
+                  Reject
+                </button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="empty">No porting requests yet.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <button type="button" (click)="page.set(page() - 1)" [disabled]="result.page.number === 0">
+      Previous
+    </button>
+    <span>
+      Page {{ result.page.number + 1 }} of {{ result.page.totalPages || 1 }} ({{ result.page.totalElements }} total)
+    </span>
+    <button
+      type="button"
+      (click)="page.set(page() + 1)"
+      [disabled]="result.page.number + 1 >= result.page.totalPages"
+    >
+      Next
+    </button>
+  </div>
+} @else {
+  <p>Loading…</p>
+}
