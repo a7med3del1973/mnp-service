@@ -15,3 +15,8 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+
+mnp:
+  porting:
+    timeout: 2m
+    cancel-check-interval: 30s

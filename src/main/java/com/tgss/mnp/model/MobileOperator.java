@@ -32,4 +32,8 @@ public class MobileOperator {
 
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private Instant createdAt;
+
+    public boolean isSameAs(MobileOperator other) {
+        return id != null && id.equals(other.getId());
+    }
 }
