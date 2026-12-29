@@ -72,6 +72,12 @@ public class PortingRequestServiceImpl implements PortingRequestService {
 
     @Override
     @Transactional(readOnly = true)
+    public PortingRequestResponse findById(Long id, MobileOperator caller) {
+        return mapper.toResponse(findVisibleRequest(id, caller));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public Page<PortingRequestResponse> findVisible(MobileOperator caller, Pageable pageable) {
         Pageable unsorted = pageable.isPaged()
                 ? PageRequest.of(pageable.getPageNumber(), pageable.getPageSize())
@@ -87,11 +93,22 @@ public class PortingRequestServiceImpl implements PortingRequestService {
     }
 
     private PortingRequest findForDonor(Long id, MobileOperator caller) {
-        PortingRequest request = repository.findById(id)
-                .orElseThrow(() -> new PortingRequestNotFoundException(id));
+        PortingRequest request = findVisibleRequest(id, caller);
         if (!request.getDonorOperator().isSameAs(caller)) {
             throw new OperatorNotAllowedException(id, caller.getOrganizationKey());
         }
         return request;
+    }
+
+    private PortingRequest findVisibleRequest(Long id, MobileOperator caller) {
+        return repository.findById(id)
+                .filter(request -> isVisibleTo(request, caller))
+                .orElseThrow(() -> new PortingRequestNotFoundException(id));
+    }
+
+    private boolean isVisibleTo(PortingRequest request, MobileOperator caller) {
+        return request.getStatus() == PortingRequestStatus.ACCEPTED
+                || request.getRecipientOperator().isSameAs(caller)
+                || request.getDonorOperator().isSameAs(caller);
     }
 }

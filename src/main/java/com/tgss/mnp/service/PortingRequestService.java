@@ -14,6 +14,8 @@ public interface PortingRequestService {
 
     PortingRequestResponse reject(Long id, MobileOperator caller);
 
+    PortingRequestResponse findById(Long id, MobileOperator caller);
+
     Page<PortingRequestResponse> findVisible(MobileOperator caller, Pageable pageable);
 
     int cancelExpired();
