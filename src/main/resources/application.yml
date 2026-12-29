@@ -12,6 +12,11 @@ spring:
     properties:
       hibernate.jdbc.time_zone: UTC
       hibernate.type.preferred_instant_jdbc_type: TIMESTAMP
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+        serialization-mode: via_dto
   jackson:
     deserialization:
       fail-on-unknown-properties: true

@@ -79,9 +79,7 @@ public class PortingRequestServiceImpl implements PortingRequestService {
     @Override
     @Transactional(readOnly = true)
     public Page<PortingRequestResponse> findVisible(MobileOperator caller, Pageable pageable) {
-        Pageable unsorted = pageable.isPaged()
-                ? PageRequest.of(pageable.getPageNumber(), pageable.getPageSize())
-                : Pageable.unpaged();
+        Pageable unsorted = pageable.isPaged() ? withoutSort(pageable) : Pageable.unpaged();
         return repository.findVisibleTo(caller.getId(), unsorted).map(mapper::toResponse);
     }
 
@@ -90,6 +88,11 @@ public class PortingRequestServiceImpl implements PortingRequestService {
     public int cancelExpired() {
         Instant now = clock.instant();
         return repository.cancelPendingRequestedBefore(now.minus(properties.timeout()), now);
+    }
+
+    private Pageable withoutSort(Pageable pageable) {
+        int lastPage = Integer.MAX_VALUE / pageable.getPageSize();
+        return PageRequest.of(Math.min(pageable.getPageNumber(), lastPage), pageable.getPageSize());
     }
 
     private PortingRequest findForDonor(Long id, MobileOperator caller) {
