@@ -100,7 +100,7 @@ npm start
 
 The development server forwards `/api` to http://localhost:8080 ([`proxy.conf.json`](frontend/proxy.conf.json)).
 
-## Authentication (mock)
+## Authentication (mock😁)
 
 There is no real authentication. Every `/api` request names the calling operator in the `organization` header:
 
