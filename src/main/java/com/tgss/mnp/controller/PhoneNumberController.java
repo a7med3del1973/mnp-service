@@ -2,10 +2,9 @@ package com.tgss.mnp.controller;
 
 import com.tgss.mnp.controller.support.CurrentOperator;
 import com.tgss.mnp.dto.PhoneNumberStatusResponse;
-import com.tgss.mnp.dto.SubmitPortingRequest;
 import com.tgss.mnp.model.MobileOperator;
 import com.tgss.mnp.service.PhoneNumberService;
-import jakarta.validation.constraints.Pattern;
+import com.tgss.mnp.validation.PhoneNumber;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,10 +20,7 @@ public class PhoneNumberController {
 
     @GetMapping("/{phoneNumber}/status")
     public PhoneNumberStatusResponse getStatus(@CurrentOperator MobileOperator caller,
-            @PathVariable
-            @Pattern(regexp = SubmitPortingRequest.PHONE_NUMBER_PATTERN,
-                    message = SubmitPortingRequest.PHONE_NUMBER_MESSAGE)
-            String phoneNumber) {
+            @PathVariable @PhoneNumber String phoneNumber) {
         return service.getStatus(phoneNumber);
     }
 }

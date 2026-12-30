@@ -322,6 +322,7 @@ Backend (`src/main/java/com/tgss/mnp`):
 | `exception` | Domain exceptions and the global error handler |
 | `config` | Application, web and CORS configuration |
 | `scheduler` | The timeout job |
+| `validation` | Custom validation constraints |
 
 Frontend (`frontend`):
 
