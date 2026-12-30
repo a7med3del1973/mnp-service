@@ -7,7 +7,7 @@ import { OperatorService } from '../../core/operator.service';
 import { PortingRequestApi } from '../../core/porting-request.api';
 import { problemDetail } from '../../core/problem-detail';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 @Component({
   selector: 'app-request-list',

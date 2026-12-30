@@ -3,7 +3,7 @@ import { NewRequest } from './pages/new-request/new-request';
 import { RequestList } from './pages/request-list/request-list';
 
 export const routes: Routes = [
-  { path: 'requests', component: RequestList, title: 'Porting requests' },
-  { path: 'requests/new', component: NewRequest, title: 'New porting request' },
+  { path: 'requests', component: RequestList },
+  { path: 'requests/new', component: NewRequest },
   { path: '**', redirectTo: 'requests' },
 ];

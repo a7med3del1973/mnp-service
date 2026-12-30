@@ -39,12 +39,12 @@ public class PortingRequestServiceImpl implements PortingRequestService {
     @Transactional
     public PortingRequestResponse submit(SubmitPortingRequest request, MobileOperator recipient) {
         String phoneNumber = request.phoneNumber();
+        if (repository.existsByPhoneNumberAndStatus(phoneNumber, PortingRequestStatus.PENDING)) {
+            throw new PendingPortingRequestExistsException(phoneNumber);
+        }
         MobileOperator donor = phoneNumberService.resolveCurrentHolder(phoneNumber);
         if (recipient.isSameAs(donor)) {
             throw new SameOperatorPortingException(phoneNumber, recipient.getOrganizationKey());
-        }
-        if (repository.existsByPhoneNumberAndStatus(phoneNumber, PortingRequestStatus.PENDING)) {
-            throw new PendingPortingRequestExistsException(phoneNumber);
         }
         PortingRequest saved = repository.save(
                 PortingRequest.submit(phoneNumber, recipient, donor, clock.instant()));

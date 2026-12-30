@@ -322,6 +322,7 @@ Backend (`src/main/java/com/tgss/mnp`):
 | `exception` | Domain exceptions and the global error handler |
 | `config` | Application, web and CORS configuration |
 | `scheduler` | The timeout job |
+| `validation` | Custom validation constraints |
 
 Frontend (`frontend`):
 
@@ -344,4 +345,4 @@ Frontend (`frontend`):
 
 ## Branching and versioning
 
-Development was done on `dev/initial`, merged into `master` and tagged `v1.0.0-dev`. Later fixes are released as new versions following [Semantic Versioning](https://semver.org): patch for fixes, minor for backward-compatible features, major for breaking changes.
+Development was done on `dev/initial`, merged into `master` and tagged `v1.0.0-dev`. Later fixes are released as new versions following [Semantic Versioning](https://semver.org): patch for fixes, minor for backward-compatible features, major for breaking changes. The first patch release is `v1.0.1-dev`.
