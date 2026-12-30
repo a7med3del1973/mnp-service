@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.tgss</groupId>
 	<artifactId>mnp-service</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.1-dev</version>
 	<name/>
 	<description/>
 	<url/>
