@@ -146,7 +146,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         }
         ResponseEntity<Object> response = super.handleExceptionInternal(ex, body, headers, status, request);
         if (response != null && response.getBody() instanceof ProblemDetail problem && !hasCode(problem)) {
-            problem.setProperty(CODE, HttpStatus.valueOf(status.value()).name());
+            String code = HttpStatus.valueOf(status.value()).name();
+            problem.setProperty(CODE, code);
+            log.warn("{} {}: {}", status.value(), code, problem.getDetail());
         }
         return response;
     }
